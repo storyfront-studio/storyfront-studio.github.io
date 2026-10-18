@@ -1,0 +1,232 @@
+/* Storyfront portfolio: Liquid Glass (chosen 19 Oct 2026, after the iOS 26 look). Loaded after site.css.
+   Part 1 lays a soft teal/brass colour field behind the page and turns the cards into glass.
+   Part 2 makes that glass clear and liquid: specular rims, light bouncing up from the bottom, a glow that follows
+   the pointer (assets/js/glass.js), a floating capsule header, and on phones an iOS-style tab bar.
+   Reduce Transparency and Increase Contrast make the glass solid. Trials and the lens version: ../glass/. */
+
+/* ===== Part 1: colour field and frosted base ===== */
+:root{
+  --glass:rgba(255,255,255,.44); --glass-strong:rgba(255,255,255,.62);
+  --glass-edge:rgba(255,255,255,.72); --glass-blur:blur(20px) saturate(1.6);
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 24px 48px -30px rgba(12,31,30,.42);
+  --dglass:rgba(243,241,234,.06); --dglass-edge:rgba(243,241,234,.16);
+}
+
+/* the colour field: soft teal, brass and sage light behind everything */
+body{background:var(--paper)}
+body::before{content:"";position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(36vmax 32vmax at 10% 16%,rgba(14,92,91,.48),transparent 70%),
+    radial-gradient(32vmax 28vmax at 90% 26%,rgba(201,162,75,.52),transparent 70%),
+    radial-gradient(40vmax 34vmax at 72% 94%,rgba(84,150,128,.44),transparent 70%),
+    radial-gradient(28vmax 24vmax at 18% 88%,rgba(201,162,75,.30),transparent 70%);
+  animation:drift 40s ease-in-out infinite alternate}
+/* a few defined orbs, so the frosting has something to blur */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(circle at 84% 18%,rgba(14,92,91,.55) 0 7vmax,transparent 7.2vmax),
+    radial-gradient(circle at 3% 97%,rgba(201,162,75,.45) 0 5vmax,transparent 5.2vmax),
+    radial-gradient(circle at 58% 82%,rgba(14,92,91,.35) 0 4vmax,transparent 4.2vmax);
+  animation:drift 55s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate3d(3vmax,-2vmax,0) scale(1.06)}}
+
+/* light sections let the field show through */
+.sec.alt{background:rgba(236,233,224,.35)}
+
+/* header: a clear pane */
+.hdr{background:rgba(243,241,234,.5);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-bottom:1px solid rgba(255,255,255,.6)}
+.hdr.scrolled{border-bottom-color:rgba(255,255,255,.75);box-shadow:0 10px 30px -24px rgba(12,31,30,.5)}
+
+/* every light card becomes frosted glass */
+.case,.mini a,.steps li,.pkg,.faq details,.decisions li,.metrics div,.next a,.concept-note,.check{
+  background:var(--glass);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);
+  backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur)}
+.case:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 34px 60px -32px rgba(12,31,30,.5);background:var(--glass-strong)}
+.concept-note{border-style:solid;border-color:rgba(201,162,75,.55)}
+.feats span,.check-l li,.case .tag{background:rgba(255,255,255,.5);border:1px solid var(--glass-edge);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.faq details[open]{background:var(--glass-strong)}
+.pkg ul,.check-r .then{border-top-color:rgba(12,31,30,.1)}
+.check-r{border-left-color:rgba(12,31,30,.1)}
+
+/* the featured package: dark glass */
+.pkg.feature{background:rgba(12,31,30,.82);border-color:rgba(243,241,234,.18);
+  box-shadow:inset 0 1px 0 rgba(243,241,234,.18),0 30px 60px -30px rgba(12,31,30,.7)}
+
+/* outline buttons become glass pills */
+.btn-line{background:rgba(255,255,255,.38);box-shadow:inset 0 0 0 1px rgba(12,31,30,.55),inset 0 1px 0 rgba(255,255,255,.8);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn-wa,.btn-brass{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 12px 26px -14px rgba(12,31,30,.6)}
+
+/* phones get a glass rim */
+.phone{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 30px 60px -28px rgba(12,31,30,.55),0 8px 18px -10px rgba(12,31,30,.35)}
+
+/* dark sections: deep ink with their own glow, panes inside */
+.sec.dark{position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(60% 70% at 15% 0%,rgba(14,92,91,.55),transparent 70%),
+    radial-gradient(50% 60% at 95% 100%,rgba(201,162,75,.22),transparent 70%),
+    var(--ink)}
+.why div{background:var(--dglass);border:1px solid var(--dglass-edge);border-top:2px solid var(--brass);border-radius:20px;padding:22px;
+  box-shadow:inset 0 1px 0 rgba(243,241,234,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.final .btn-line{background:rgba(243,241,234,.08);box-shadow:inset 0 0 0 1px rgba(243,241,234,.6)}
+
+/* case study heroes: a light sheen over the band colour */
+.cs-hero{background:radial-gradient(70% 90% at 85% 10%,rgba(255,255,255,.16),transparent 60%),var(--band)}
+.cs-hero .tag{border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.cs-hero .btn-ghost{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* floating WhatsApp: frosted ring */
+.fab{box-shadow:0 0 0 6px rgba(255,255,255,.35),0 14px 30px -12px rgba(12,31,30,.6)}
+
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+/* browsers without backdrop-filter: make the panes opaque enough to read */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .case,.mini a,.steps li,.pkg:not(.feature),.faq details,.decisions li,.metrics div,.next a,.concept-note,.check{background:rgba(255,255,255,.85)}
+}
+
+/* ===== Part 2: Liquid Glass ===== */
+:root{
+  --lq:rgba(255,255,255,.2); --lq-hi:rgba(255,255,255,.34);
+  --lq-blur:blur(16px) saturate(1.45) brightness(1.04);
+  --lq-depth:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -12px 24px -14px rgba(255,255,255,.55),
+             0 1px 2px rgba(12,31,30,.08),0 22px 44px -26px rgba(12,31,30,.45);
+  --rim:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.18) 32%,rgba(255,255,255,.06) 55%,rgba(255,255,255,.55) 100%);
+  --mx:50%; --my:0%;
+}
+
+/* a richer wallpaper: clear glass needs colour and detail behind it */
+body::before{background:
+  radial-gradient(40vmax 36vmax at 6% 10%,rgba(14,92,91,.62),transparent 68%),
+  radial-gradient(34vmax 30vmax at 96% 22%,rgba(201,162,75,.66),transparent 68%),
+  radial-gradient(42vmax 36vmax at 74% 96%,rgba(52,128,112,.55),transparent 68%),
+  radial-gradient(30vmax 26vmax at 14% 90%,rgba(214,170,84,.45),transparent 68%),
+  #EEEAE0}
+.sec.alt{background:transparent}
+
+/* ---- the material ---- */
+.case,.mini a,.steps li,.pkg:not(.feature),.faq details,.decisions li,.metrics div,.next a,.concept-note,.check,.why div{
+  position:relative;isolation:isolate;
+  background:radial-gradient(320px circle at var(--mx) var(--my),rgba(255,255,255,.42),transparent 62%),var(--lq);
+  border:0;box-shadow:var(--lq-depth);backdrop-filter:var(--lq-blur);-webkit-backdrop-filter:var(--lq-blur)}
+/* specular rim: a 1.5px gradient border drawn with a mask, brightest top-left and bottom-right */
+.case::after,.mini a::after,.steps li::after,.pkg::after,.faq details::after,.decisions li::after,.metrics div::after,
+.next a::after,.concept-note::after,.check::after,.why div::after,.lq-rim::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:1;
+  background:var(--rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.case:hover,.mini a:hover,.next a:hover{box-shadow:var(--lq-depth),0 34px 60px -30px rgba(12,31,30,.5)}
+.case:active,.mini a:active,.next a:active,.faq summary:active{transform:scale(.985);transition:transform .12s ease-out}
+.concept-note{border:0}
+
+/* the featured package and the dark sections: smoked glass */
+.pkg.feature{position:relative;isolation:isolate;
+  background:radial-gradient(320px circle at var(--mx) var(--my),rgba(255,255,255,.14),transparent 62%),rgba(12,31,30,.72);
+  border:0;backdrop-filter:var(--lq-blur);-webkit-backdrop-filter:var(--lq-blur);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -14px 28px -16px rgba(201,162,75,.35),0 30px 60px -30px rgba(12,31,30,.75)}
+.pkg.feature::after{background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,.05) 40%,rgba(201,162,75,.5))}
+.why div{background:radial-gradient(320px circle at var(--mx) var(--my),rgba(255,255,255,.12),transparent 62%),rgba(243,241,234,.05);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.22),0 20px 40px -26px rgba(0,0,0,.6);border-top:0}
+.why div::after{background:linear-gradient(135deg,rgba(255,255,255,.45),rgba(255,255,255,.04) 40%,rgba(201,162,75,.55))}
+.sec.dark{background:
+  radial-gradient(55% 75% at 10% 0%,rgba(14,92,91,.75),transparent 70%),
+  radial-gradient(45% 60% at 100% 100%,rgba(201,162,75,.32),transparent 70%),
+  radial-gradient(30% 40% at 60% 40%,rgba(52,128,112,.25),transparent 70%),var(--ink)}
+
+/* small glass: tags, chips, FAQ buttons */
+.case .tag,.feats span,.check-l li{position:relative;background:rgba(255,255,255,.3);border:0;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.45),0 4px 10px -6px rgba(12,31,30,.3);
+  backdrop-filter:blur(10px) saturate(1.8);-webkit-backdrop-filter:blur(10px) saturate(1.8)}
+.faq summary::after{content:"+";display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;
+  font:500 22px/1 var(--sans);color:var(--teal);background:rgba(255,255,255,.4);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -4px 8px -4px rgba(255,255,255,.8),0 4px 10px -4px rgba(12,31,30,.35)}
+
+/* ---- floating capsule header ---- */
+.hdr{position:sticky;top:10px;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;pointer-events:none}
+.hdr.scrolled{box-shadow:none}
+.hdr .wrap{pointer-events:auto;position:relative;isolation:isolate;height:62px;padding:0 9px 0 14px;border-radius:999px;
+  background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,255,255,.4),transparent 62%),rgba(255,255,255,.26);
+  box-shadow:var(--lq-depth);backdrop-filter:var(--lq-blur);-webkit-backdrop-filter:var(--lq-blur);
+  transition:height .45s var(--ease),box-shadow .45s}
+.hdr.scrolled .wrap{height:56px}
+.hdr .wrap::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:var(--rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.nav a:not(.btn){padding:8px 12px;border-radius:999px;transition:background .25s}
+.nav{gap:4px}
+.nav a:not(.btn):hover{background:rgba(255,255,255,.45);color:var(--ink)}
+.nav .btn{margin-left:8px}
+main{margin-top:-62px}           /* content starts under the floating bar */
+.hero{padding-top:clamp(100px,11vw,150px)}
+.cs-hero{padding-top:clamp(110px,12vw,150px)}
+
+/* the logo becomes an app icon: a gloss sheen and soft lift */
+.brand{position:relative}
+.brand img{border-radius:10px;box-shadow:0 6px 14px -6px rgba(12,31,30,.55)}
+.brand::before{content:"";position:absolute;left:0;top:50%;width:38px;height:38px;transform:translateY(-50%);border-radius:10px;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,0) 46%);box-shadow:inset 0 1px 1px rgba(255,255,255,.7)}
+
+/* ---- buttons: tinted glass capsules ---- */
+.btn{position:relative;isolation:isolate;transition:transform .2s var(--ease),box-shadow .25s,background .25s}
+.btn:active{transform:scale(.96);transition-duration:.1s}
+.btn-wa{background:radial-gradient(120px circle at var(--mx) var(--my),rgba(255,255,255,.3),transparent 70%),rgba(14,92,91,.86);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -8px 16px -8px rgba(120,210,190,.55),0 10px 22px -10px rgba(14,92,91,.8);
+  backdrop-filter:var(--lq-blur);-webkit-backdrop-filter:var(--lq-blur)}
+.btn-wa:hover{background:radial-gradient(120px circle at var(--mx) var(--my),rgba(255,255,255,.34),transparent 70%),rgba(10,72,71,.9)}
+.btn-brass{background:radial-gradient(120px circle at var(--mx) var(--my),rgba(255,255,255,.45),transparent 70%),rgba(201,162,75,.92);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -8px 16px -8px rgba(255,230,170,.8),0 10px 22px -10px rgba(138,106,34,.85)}
+.btn-line{background:radial-gradient(120px circle at var(--mx) var(--my),rgba(255,255,255,.5),transparent 70%),rgba(255,255,255,.24);
+  box-shadow:inset 0 1px 1px #fff,inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -8px 16px -10px rgba(255,255,255,.9),0 8px 20px -12px rgba(12,31,30,.4);
+  backdrop-filter:var(--lq-blur);-webkit-backdrop-filter:var(--lq-blur)}
+.btn-line:hover{background:rgba(255,255,255,.42);color:var(--ink)}
+.final .btn-line,.cs-hero .btn-ghost{color:var(--paper);background:rgba(255,255,255,.1);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.28)}
+.final .btn-line:hover{background:rgba(255,255,255,.2);color:var(--paper)}
+
+/* floating WhatsApp: a glass droplet */
+.fab{background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.55),transparent 45%),rgba(14,92,91,.84);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -10px 18px -8px rgba(120,210,190,.6),0 16px 30px -12px rgba(12,31,30,.65);
+  backdrop-filter:var(--lq-blur);-webkit-backdrop-filter:var(--lq-blur)}
+
+/* phones: a glass bezel rather than a black one */
+.phone{border-color:rgba(12,31,30,.88);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 0 0 1px rgba(255,255,255,.5),0 30px 60px -28px rgba(12,31,30,.55)}
+
+/* ---- phone: iOS-style floating tab bar with the WhatsApp button beside it ---- */
+.lg-dock{display:none}
+@media (max-width:860px){
+  .nav .btn{display:none}
+  .hdr .wrap{height:56px;width:calc(100% - 24px)}
+  main{margin-top:-56px}
+  .fab{display:none}
+  .lg-dock{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:55;gap:10px;align-items:center}
+  .lg-tabs{position:relative;isolation:isolate;flex:1;display:grid;grid-template-columns:repeat(4,1fr);height:62px;padding:5px;border-radius:999px;
+    background:rgba(255,255,255,.26);box-shadow:var(--lq-depth);backdrop-filter:var(--lq-blur);-webkit-backdrop-filter:var(--lq-blur);
+    transition:height .4s var(--ease)}
+  .lg-tabs a{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:999px;
+    text-decoration:none;color:var(--ink-2);font:700 10.5px/1 var(--sans);letter-spacing:.01em}
+  .lg-tabs a svg{width:21px;height:21px}
+  .lg-tabs a.on{color:var(--teal)}
+  .lg-tabs a:active{transform:scale(.92);transition:transform .1s}
+  .lg-pill{position:absolute;z-index:1;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/4);border-radius:999px;
+    background:rgba(255,255,255,.55);box-shadow:inset 0 1px 1px #fff,inset 0 -6px 12px -6px rgba(255,255,255,.9),0 4px 12px -6px rgba(12,31,30,.35);
+    transition:transform .45s var(--ease)}
+  .lg-wa{position:relative;isolation:isolate;flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:var(--paper);
+    background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.5),transparent 45%),rgba(14,92,91,.86);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -10px 18px -8px rgba(120,210,190,.6),0 14px 28px -12px rgba(12,31,30,.65);
+    backdrop-filter:var(--lq-blur);-webkit-backdrop-filter:var(--lq-blur)}
+  .lg-wa svg{width:27px;height:27px}
+  .lg-wa:active{transform:scale(.92)}
+  /* scrolling down shrinks the bar, as iOS does; scrolling up brings it back */
+  .lg-dock.small .lg-tabs{height:50px}
+  .lg-dock.small .lg-tabs a span{display:none}
+  footer{padding-bottom:100px}
+}
+
+/* accessibility: honour the system settings */
+@media (prefers-reduced-transparency:reduce){
+  .case,.mini a,.steps li,.pkg:not(.feature),.faq details,.decisions li,.metrics div,.next a,.concept-note,.check,.hdr .wrap,.lg-tabs{
+    background:rgba(250,249,245,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media (prefers-contrast:more){
+  .case,.mini a,.steps li,.pkg:not(.feature),.faq details,.decisions li,.next a,.check,.hdr .wrap,.lg-tabs{background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+}
