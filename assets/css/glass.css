@@ -121,10 +121,14 @@ body::before{background:
 
 /* the featured package and the dark sections: smoked glass */
 .pkg.feature{position:relative;isolation:isolate;
-  background:radial-gradient(320px circle at var(--mx) var(--my),rgba(255,255,255,.14),transparent 62%),rgba(12,31,30,.72);
+  background:radial-gradient(320px circle at var(--mx) var(--my),rgba(255,255,255,.08),transparent 62%),linear-gradient(165deg,rgba(14,92,91,.55),rgba(12,31,30,0) 55%),rgba(12,31,30,.95);
   border:0;backdrop-filter:var(--lq-blur);-webkit-backdrop-filter:var(--lq-blur);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -14px 28px -16px rgba(201,162,75,.35),0 30px 60px -30px rgba(12,31,30,.75)}
 .pkg.feature::after{background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,.05) 40%,rgba(201,162,75,.5))}
+/* the featured package stays rich and dark, never washed out by the light behind it */
+.pkg.feature .for,.pkg.feature .care,.pkg.feature .price small{color:#D3DCD9}
+.pkg.feature li{color:var(--paper)}
+
 .why div{background:radial-gradient(320px circle at var(--mx) var(--my),rgba(255,255,255,.12),transparent 62%),rgba(243,241,234,.05);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.22),0 20px 40px -26px rgba(0,0,0,.6);border-top:0}
 .why div::after{background:linear-gradient(135deg,rgba(255,255,255,.45),rgba(255,255,255,.04) 40%,rgba(201,162,75,.55))}
