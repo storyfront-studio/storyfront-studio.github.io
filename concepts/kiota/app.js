@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var WA_NUMBER = '254769968444'; // concept: booking messages reach Storyfront
+  var WA_NUMBER = '254116246299'; // concept: booking messages reach Storyfront
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function $(s, c) { return (c || document).querySelector(s); }

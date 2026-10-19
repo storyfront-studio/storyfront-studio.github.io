@@ -4,7 +4,7 @@
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const WA = "254769968444"; // concept: every order and booking button reaches Storyfront
+  const WA = "254116246299"; // concept: every order and booking button reaches Storyfront
 
   /* ---------- WhatsApp links: data-wa holds the pre-filled message ---------- */
   $$("[data-wa]").forEach(a => {

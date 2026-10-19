@@ -53,7 +53,7 @@
   $('.bk-go').addEventListener('click', () => {
     const who = $('input[name=n]').value.trim() || 'You';
     $('.bk-sum').textContent = `${who} · ${fmt(day, { weekday: 'long', day: 'numeric', month: 'long' })} at ${slot} · ${$('select[name=c]').value}`;
-    $('.bk-wa').href = 'https://wa.me/254769968444?text=' + encodeURIComponent(MSG);
+    $('.bk-wa').href = 'https://wa.me/254116246299?text=' + encodeURIComponent(MSG);
     step(3);
   });
   const close = () => { el.hidden = true; document.documentElement.style.overflow = ''; };

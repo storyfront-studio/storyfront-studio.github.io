@@ -1,7 +1,7 @@
 /* Velvet & Vow (Storyfront concept) — shared behaviour (vanilla, no libraries) */
 (() => {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const WA = '254769968444';
+  const WA = '254116246299';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   window.OP = { WA, RM };
