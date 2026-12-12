@@ -1,5 +1,9 @@
 /* Storyfront portfolio: header state, reveal-on-scroll, the hero phones, and the Launch Feature's end date. */
 (() => {
+  // Links shared before the site had separate pages pointed at sections of the home page.
+  const moved = { '#work': 'work/', '#starter': 'work/#starter', '#packages': 'packages/', '#check': 'website-check/', '#how': 'how-it-works/', '#faq': 'about/#faq', '#about': 'about/' };
+  if (document.body.dataset.page === 'home' && moved[location.hash]) { location.replace(moved[location.hash]); return; }
+
   const hdr = document.querySelector('.hdr');
   const onScroll = () => hdr && hdr.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();

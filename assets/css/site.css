@@ -46,7 +46,8 @@ p{margin:0}
 .nav a:not(.btn){font-weight:600;font-size:15px;text-decoration:none;color:var(--ink-2)}
 .nav a:not(.btn):hover{color:var(--teal)}
 .nav .btn{min-height:44px;padding:0 18px;font-size:14.5px}
-@media (max-width:860px){.nav a:not(.btn){display:none}.wm{font-size:23px}}
+@media (max-width:1020px){.nav a:not(.btn){display:none}}
+@media (max-width:860px){.wm{font-size:23px}}
 
 /* hero */
 .hero{padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,110px);overflow-x:clip}

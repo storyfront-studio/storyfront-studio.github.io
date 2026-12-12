@@ -18,17 +18,18 @@
 
   // Phone dock, built from the header's own links so it always matches the page.
   const icons = {
+    home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
     work: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
     packages: '<path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/>',
     how: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
-    faq: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4"/><circle cx="12" cy="17" r=".6"/>',
+    about: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',
   };
-  const want = [['work', 'Work'], ['packages', 'Packages'], ['how', 'How it works'], ['faq', 'FAQ']];
+  const want = [['home', 'Home'], ['work', 'Work'], ['packages', 'Packages'], ['how', 'How'], ['about', 'About']];
   const navLinks = [...document.querySelectorAll('.nav a:not(.btn)')];
   const wa = document.querySelector('.nav .btn-wa');
   const items = want.map(([k, label]) => {
-    const a = navLinks.find(x => x.textContent.trim() === label);
-    return a && { k, href: a.getAttribute('href'), label: label === 'How it works' ? 'How' : label };
+    const a = navLinks.find(x => x.dataset.k === k);
+    return a && { k, href: a.getAttribute('href'), label };
   }).filter(Boolean);
   if (items.length && wa) {
     const dock = document.createElement('div');
@@ -44,13 +45,10 @@
       tabs.forEach((t, j) => t.classList.toggle('on', j === i));
       pill.style.transform = `translateX(${i * 100}%)`;
     };
-    // Which section is on screen decides the selected tab (home page only; case pages keep "Work").
-    const sections = items.map(i => document.getElementById(i.k)).filter(Boolean);
-    if (sections.length) {
-      const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && select(e.target.id)), { rootMargin: '-45% 0px -50% 0px' });
-      sections.forEach(s => io.observe(s));
-    }
-    select('work');
+    const page = document.body.dataset.page;
+    const current = page === 'check' ? 'packages' : page;
+    select(current);
+    if (!items.some(i => i.k === current)) pill.style.opacity = 0;
     tabs.forEach(t => t.addEventListener('click', () => select(t.dataset.k)));
     let lastY = scrollY;
     addEventListener('scroll', () => {
