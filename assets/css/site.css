@@ -188,7 +188,11 @@ footer a{display:inline-block;padding:11px 2px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font:400 26px/1 var(--serif);color:var(--teal);transition:transform .3s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
+.faq details.closing summary::after{transform:none}
 .faq details p{padding:0 0 20px;color:var(--muted)}
+.faq details>summary~*{overflow:hidden}
+.sec:not(.dark) .why p{color:#3f524f}
+.sec:not(.dark) .why h3{color:var(--ink)}
 
 /* about */
 .about{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,64px);align-items:center}

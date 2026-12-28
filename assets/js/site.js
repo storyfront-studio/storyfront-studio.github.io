@@ -26,3 +26,24 @@
 
   document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 })();
+
+/* FAQ: smooth open and close (height animation on <details>) */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.querySelectorAll('.faq details').forEach(d => {
+    const sum = d.querySelector('summary'); let anim = null;
+    sum.addEventListener('click', e => {
+      if (reduce) return;
+      e.preventDefault();
+      if (anim) anim.cancel();
+      const start = d.offsetHeight;
+      const opening = !d.open;
+      if (opening) d.open = true;
+      const end = opening ? d.offsetHeight : sum.offsetHeight + 2;
+      d.style.overflow = 'hidden';
+      anim = d.animate({ height: [start + 'px', end + 'px'] }, { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
+      d.classList.toggle('closing', !opening);
+      anim.onfinish = anim.oncancel = () => { if (!opening) d.open = false; d.classList.remove('closing'); d.style.overflow = ''; anim = null; };
+    });
+  });
+})();
