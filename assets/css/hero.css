@@ -54,13 +54,15 @@
 
 /* ---- swipe deck (phones) ---- */
 .hh-deckwrap{display:none}
-.hh-deck{--dw:min(58vw,250px);position:relative;display:flex;gap:4vw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;perspective:1100px;padding:18px 0 28px;-webkit-overflow-scrolling:touch}
+.hh-deck{--dw:min(58vw,250px);position:relative;display:flex;gap:4vw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:18px 0 28px;-webkit-overflow-scrolling:touch}
 .hh-deck::-webkit-scrollbar{display:none}
 .hh-deck .sp2{flex:none;width:calc(50% - var(--dw)/2 - 2vw)}
-.dk{flex:none;width:var(--dw);--pw:var(--dw);aspect-ratio:390/844;scroll-snap-align:center;position:relative;transform-style:preserve-3d;transition:transform .15s linear,opacity .15s linear;display:block}
+.dk{flex:none;width:var(--dw);--pw:var(--dw);aspect-ratio:390/844;scroll-snap-align:center;scroll-snap-stop:always;position:relative;display:block;will-change:transform,opacity;backface-visibility:hidden;-webkit-tap-highlight-color:transparent}
 .dk .lv-bez{position:absolute}
 .dk:not(.on) .lv-trk,.dk:not(.on) .lv-bez::after{animation-play-state:paused}
-.dk.on .lv-bez{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.7),0 0 0 6px rgba(255,255,255,.22),0 calc(var(--pw)*.22) calc(var(--pw)*.3) calc(var(--pw)*-.14) rgba(12,31,30,.62)}
+.dk::after{content:"";position:absolute;inset:-5px;border-radius:calc(var(--pw)*.17);pointer-events:none;box-shadow:0 0 0 2px rgba(255,255,255,.7),0 0 0 6px rgba(255,255,255,.22);opacity:0;transition:opacity .3s}
+.dk.on::after{opacity:1}
+.hh-deck.moving .lv-trk,.hh-deck.moving .lv-bez::after{animation-play-state:paused!important}
 .hh-cap{margin:0 auto;width:min(94%,520px);display:flex;align-items:center;gap:14px;padding:12px 12px 12px 22px;border-radius:999px}
 .hh-cap div{flex:1;min-width:0}
 .hh-cap b{display:block;font-size:16px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

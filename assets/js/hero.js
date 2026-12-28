@@ -8,7 +8,8 @@
   new IntersectionObserver(es => es.forEach(e => hero.classList.toggle('live', e.isIntersecting)), { threshold: 0.05 }).observe(hero);
 
   // The extra screens inside each phone load after the page has finished, so the first paint stays light.
-  const loadMore = () => hero.querySelectorAll('img[data-src]').forEach(i => { if (!i.offsetParent) return; i.src = i.dataset.src; i.removeAttribute('data-src'); });
+  const loadImg = i => { i.src = i.dataset.src; i.removeAttribute('data-src'); };
+  const loadMore = () => hero.querySelectorAll('img[data-src]').forEach(i => { if (!i.offsetParent || i.closest('.dk')) return; loadImg(i); });
   addEventListener('load', () => setTimeout(loadMore, 200));
   addEventListener('resize', () => setTimeout(loadMore, 400));
 
@@ -38,6 +39,11 @@
     cur = i;
     items.forEach((it, k) => it.classList.toggle('on', k === i));
     [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    // Warm up the neighbours before the user gets there, so nothing decodes mid-swipe.
+    [-2, -1, 0, 1, 2].forEach(d => {
+      const it = items[(i + d + items.length) % items.length];
+      it.querySelectorAll('img').forEach(im => { if (im.loading === 'lazy') im.loading = 'eager'; if (Math.abs(d) <= 1 && im.dataset.src) loadImg(im); });
+    });
     nameEl.textContent = items[i].dataset.n;
     kindEl.textContent = items[i].dataset.k;
     openEl.href = items[i].dataset.u;
@@ -47,7 +53,7 @@
     let best = 0, bd = 1e9;
     items.forEach((it, i) => {
       const dist = (it.offsetLeft + it.offsetWidth / 2 - c) / it.offsetWidth, a = Math.min(Math.abs(dist), 1.7);
-      it.style.transform = `translateZ(${-a * 70}px) rotateY(${-dist * 16}deg) scale(${1 - a * 0.1})`;
+      it.style.transform = `perspective(900px) translate3d(0,0,${-a * 60}px) rotateY(${-dist * 14}deg) scale(${1 - a * 0.08})`;
       it.style.opacity = 1 - a * 0.3;
       if (Math.abs(dist) < bd) { bd = Math.abs(dist); best = i; }
     });
@@ -56,10 +62,16 @@
   const go = i => {
     i = (i + items.length) % items.length;
     const it = items[i];
-    deck.scrollTo({ left: it.offsetLeft + it.offsetWidth / 2 - deck.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+    // The wrap from the last phone back to the first jumps instead of sweeping past all six.
+    const wrap = Math.abs(i - cur) > 1;
+    deck.scrollTo({ left: it.offsetLeft + it.offsetWidth / 2 - deck.clientWidth / 2, behavior: reduce || wrap ? 'auto' : 'smooth' });
   };
-  deck.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-  deck.addEventListener('scrollend', update);
+  let ticking = false, idle = 0;
+  deck.addEventListener('scroll', () => {
+    deck.classList.add('moving'); clearTimeout(idle); idle = setTimeout(() => deck.classList.remove('moving'), 160);
+    if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); }
+  }, { passive: true });
+  deck.addEventListener('scrollend', () => { update(); deck.classList.remove('moving'); });
   addEventListener('resize', update);
   ['pointerdown', 'wheel', 'touchstart'].forEach(ev => deck.addEventListener(ev, () => { auto = false; }, { passive: true }));
   hero.querySelector('.hh-arr.p').onclick = () => { auto = false; go(cur - 1); };
