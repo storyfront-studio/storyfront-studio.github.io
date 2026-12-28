@@ -38,18 +38,65 @@
       `<a href="${i.href}" data-k="${i.k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[i.k]}</svg><span>${i.label}</span></a>`).join('')}</nav>
       <a class="lg-wa lq-rim" href="${wa.getAttribute('href')}" target="_blank" rel="noopener" aria-label="Message Storyfront on WhatsApp">${wa.querySelector('svg').outerHTML}</a>`;
     document.body.appendChild(dock);
+    const bar = dock.querySelector('.lg-tabs');
     const tabs = [...dock.querySelectorAll('.lg-tabs a')];
     const pill = dock.querySelector('.lg-pill');
-    const select = k => {
-      const i = Math.max(0, tabs.findIndex(t => t.dataset.k === k));
-      tabs.forEach((t, j) => t.classList.toggle('on', j === i));
-      pill.style.transform = `translateX(${i * 100}%)`;
-    };
+    const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
     const page = document.body.dataset.page;
-    const current = page === 'check' ? 'packages' : page;
-    select(current);
-    if (!items.some(i => i.k === current)) pill.style.opacity = 0;
-    tabs.forEach(t => t.addEventListener('click', () => select(t.dataset.k)));
+    const current = Math.max(0, tabs.findIndex(t => t.dataset.k === (page === 'check' ? 'packages' : page)));
+    const inCurrent = items.some(i => i.k === (page === 'check' ? 'packages' : page));
+    const cell = () => (bar.clientWidth - 10) / tabs.length;
+    let idx = current, hot = -1;
+    const place = (x, smooth) => { pill.style.transition = smooth === 'none' ? 'none' : ''; pill.style.translate = x + 'px 0'; };
+    const setOn = i => tabs.forEach((t, j) => t.classList.toggle('on', j === i));
+    const setHot = i => { if (i !== hot) { hot = i; tabs.forEach((t, j) => t.classList.toggle('hot', j === i)); if (i >= 0 && navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate(6); } };
+    const go = i => {
+      if (i === current) return;
+      try { sessionStorage.setItem('sf-tab', current); } catch (e) {}
+      location.href = tabs[i].href;
+    };
+    // Arrive from the previous page's position, then glide to this page's tab.
+    let from = current;
+    try { const f = parseInt(sessionStorage.getItem('sf-tab'), 10); if (f >= 0 && f < tabs.length && !reduce) from = f; sessionStorage.removeItem('sf-tab'); } catch (e) {}
+    setOn(current);
+    if (!inCurrent) pill.style.opacity = 0;
+    place(from * cell(), 'none'); pill.offsetWidth;
+    requestAnimationFrame(() => place(current * cell()));
+    addEventListener('resize', () => place(idx * cell(), 'none'));
+
+    // Press to lift the bar into clear glass, slide the lens to a tab, let go to open it.
+    let down = null;
+    const idxAt = x => Math.max(0, Math.min(tabs.length - 1, Math.floor((x - bar.getBoundingClientRect().left - 5) / cell())));
+    bar.addEventListener('pointerdown', e => {
+      if (e.button > 0) return;
+      down = { x: e.clientX, moved: false };
+      bar.setPointerCapture(e.pointerId);
+      bar.classList.add('lift'); pill.style.opacity = 1;
+      setHot(idx);
+    });
+    bar.addEventListener('pointermove', e => {
+      if (!down) return;
+      if (!down.moved && Math.abs(e.clientX - down.x) < 6) return;
+      down.moved = true; bar.classList.add('drag');
+      const w = cell(), r = bar.getBoundingClientRect();
+      const x = Math.max(0, Math.min((tabs.length - 1) * w, e.clientX - r.left - 5 - w / 2));
+      place(x, 'none'); pill.style.transition = 'scale .3s var(--ease)';
+      setHot(Math.max(0, Math.min(tabs.length - 1, Math.round(x / w))));
+    });
+    const end = e => {
+      if (!down) return;
+      const d = down; down = null;
+      const target = d.moved ? hot : idxAt(e.clientX);
+      bar.classList.remove('drag');
+      idx = target; setHot(target); setOn(target); place(target * cell());
+      const leave = target !== current;
+      setTimeout(() => { bar.classList.remove('lift'); setHot(-1); if (leave) go(target); else setOn(current); }, reduce ? 0 : leave ? 340 : 200);
+      if (leave && !inCurrent) pill.style.opacity = 1;
+    };
+    bar.addEventListener('pointerup', end);
+    bar.addEventListener('pointercancel', () => { if (!down) return; down = null; bar.classList.remove('lift', 'drag'); setHot(-1); idx = current; place(current * cell()); });
+    // Keyboard and screen readers still use the links normally; touch and mouse go through the slide above.
+    tabs.forEach(t => t.addEventListener('click', e => { if (e.detail !== 0) e.preventDefault(); }));
     let lastY = scrollY;
     addEventListener('scroll', () => {
       const y = scrollY;

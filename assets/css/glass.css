@@ -234,3 +234,25 @@ main{margin-top:-62px}           /* content starts under the floating bar */
 @media (prefers-contrast:more){
   .case,.mini a,.steps li,.pkg:not(.feature),.faq details,.decisions li,.next a,.check,.hdr .wrap,.lg-tabs{background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
 }
+
+/* ---- phone dock: press to lift into clear glass, slide the lens between tabs ---- */
+@media (max-width:1020px){
+  .lg-tabs{touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+    transition:height .4s var(--ease),transform .45s var(--ease-spring,cubic-bezier(.34,1.56,.64,1)),background .35s,box-shadow .35s}
+  .lg-tabs a{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+  .lg-tabs a svg{transition:transform .35s var(--ease-spring,cubic-bezier(.34,1.56,.64,1))}
+  .lg-pill{left:5px;transform:none;translate:0 0;scale:1;transition:translate .5s cubic-bezier(.34,1.45,.64,1),scale .35s var(--ease),background .3s,box-shadow .3s,backdrop-filter .3s}
+  .lg-tabs.lift{transform:scale(1.055) translateY(-7px);background:rgba(255,255,255,.1);
+    box-shadow:var(--lq-depth),0 22px 38px -16px rgba(12,31,30,.5);backdrop-filter:blur(3px) saturate(1.9) brightness(1.04);-webkit-backdrop-filter:blur(3px) saturate(1.9) brightness(1.04)}
+  .lg-tabs.lift .lg-pill{z-index:3;scale:1.16 1.2;pointer-events:none;background:rgba(255,255,255,.16);
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9),inset 0 8px 14px -6px rgba(255,255,255,.85),inset 0 -10px 16px -8px rgba(255,255,255,.55),0 12px 24px -10px rgba(12,31,30,.45);
+    backdrop-filter:blur(.5px) saturate(2.1) brightness(1.12);-webkit-backdrop-filter:blur(.5px) saturate(2.1) brightness(1.12)}
+  .lg-tabs.lift a{color:var(--ink-2)}
+  .lg-tabs a.hot{color:var(--teal)}
+  .lg-tabs.lift a.hot svg{transform:scale(1.22) translateY(-1px)}
+  .lg-tabs.lift a:active{transform:none}
+  .lg-dock.small .lg-tabs.lift{height:62px}
+  .lg-dock.small .lg-tabs.lift a span{display:block}
+}
+@media (max-width:1020px) and (prefers-reduced-motion:reduce){.lg-tabs,.lg-pill,.lg-tabs a svg{transition:none!important}.lg-tabs.lift{transform:none}}
+@media (max-width:1020px) and (prefers-reduced-transparency:reduce){.lg-tabs.lift{background:rgba(250,249,245,.98);backdrop-filter:none;-webkit-backdrop-filter:none}.lg-tabs.lift .lg-pill{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(14,92,91,.14)}}
