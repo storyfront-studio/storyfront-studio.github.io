@@ -24,9 +24,9 @@ body::before{content:"";position:fixed;inset:-10vmax;z-index:-1;pointer-events:n
 /* a few defined orbs, so the frosting has something to blur */
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(circle at 84% 18%,rgba(14,92,91,.55) 0 7vmax,transparent 7.2vmax),
-    radial-gradient(circle at 3% 97%,rgba(201,162,75,.45) 0 5vmax,transparent 5.2vmax),
-    radial-gradient(circle at 58% 82%,rgba(14,92,91,.35) 0 4vmax,transparent 4.2vmax);
+    radial-gradient(circle at 84% 18%,rgba(14,92,91,.42),transparent 11vmax),
+    radial-gradient(circle at 3% 97%,rgba(201,162,75,.36),transparent 8vmax),
+    radial-gradient(circle at 58% 82%,rgba(14,92,91,.26),transparent 7vmax);
   animation:drift 55s ease-in-out infinite alternate-reverse}
 @keyframes drift{to{transform:translate3d(3vmax,-2vmax,0) scale(1.06)}}
 

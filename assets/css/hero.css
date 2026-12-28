@@ -1,0 +1,97 @@
+/* Home hero: living phones on desktop (Concept A), a swipe deck on phones (Concept C).
+   Layered on site.css + glass.css, so it uses the same liquid-glass tokens (--lq, --lq-depth, --lq-blur, --rim). */
+
+/* ---- glass pieces ---- */
+.hh-chip,.hh-cap,.hh-arr{position:relative;isolation:isolate;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.42),transparent 62%),var(--lq);
+  box-shadow:var(--lq-depth);backdrop-filter:var(--lq-blur);-webkit-backdrop-filter:var(--lq-blur)}
+.hh-chip::after,.hh-cap::after,.hh-arr::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:1;background:var(--rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.hh-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font:700 13.5px/1 var(--sans);color:var(--ink-2);white-space:nowrap}
+.hh-fchip .hh-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brass);flex:none}
+
+/* ---- headline: line-by-line reveal, a slow light sweep across the italic ---- */
+.hh h1{text-wrap:balance}
+.hh h1 .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.hh h1 .ln>span{display:block;text-wrap:balance}
+.js .hh h1 .ln>span{transform:translateY(115%);animation:hh-up 1.05s var(--ease) forwards;animation-delay:calc(var(--i,0)*.13s + .1s)}
+.hh h1 .ln.sr{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--teal);font-size:1.06em;letter-spacing:-.02em}
+.hh h1 .ln.sr>span{background:linear-gradient(100deg,#0E5C5B 28%,#52b8a8 42%,#C9A24B 50%,#52b8a8 58%,#0E5C5B 72%);background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.js .hh h1 .ln.sr>span{animation:hh-up 1.05s var(--ease) forwards,hh-shim 7s linear 1.4s infinite;animation-delay:calc(var(--i,0)*.13s + .1s),1.4s}
+@keyframes hh-up{to{transform:none}}
+@keyframes hh-shim{to{background-position:-260% 0}}
+.js .hh .eyebrow,.js .hh .lede,.js .hh .cta-row,.js .hh .hero-facts,.js .hh .lede-s{opacity:0;animation:hh-fade .9s var(--ease) forwards}
+.js .hh .lede{animation-delay:.6s}.js .hh .lede-s{animation-delay:.6s}.js .hh .cta-row{animation-delay:.78s}.js .hh .hero-facts{animation-delay:.95s}
+@keyframes hh-fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hh .hero-facts{gap:8px;margin-top:26px}
+.hh .lede-s{display:none}
+
+/* ---- live phones ---- */
+.hh-fanwrap{container-type:inline-size;min-width:0}
+.hh-fan{--pw:min(35cqw,240px);position:relative;height:calc(var(--pw)*2.3);width:100%}
+.hh-fan .lv{position:absolute;left:50%;top:50%;width:var(--pw);aspect-ratio:390/844;z-index:var(--z,1);
+  transform:translate(-50%,-50%) translate(calc(var(--pw)*var(--dx,0)),calc(var(--pw)*var(--dy,0))) rotate(var(--rot,0deg)) scale(var(--s,1))}
+.hh-fan .lv.c{--s:1.1;--z:3}
+.hh-fan .lv.l{--dx:-.82;--dy:.1;--rot:-8deg;--z:1}
+.hh-fan .lv.r{--dx:.82;--dy:.1;--rot:8deg;--z:2}
+.lv-fl{position:absolute;inset:0;animation:hh-bob var(--bd,7s) ease-in-out infinite alternate;animation-delay:var(--bl,0s)}
+@keyframes hh-bob{from{transform:translateY(calc(var(--pw)*-.03))}to{transform:translateY(calc(var(--pw)*.035))}}
+.lv-tilt{position:absolute;inset:0;transform:perspective(900px) rotateY(calc(var(--px,0)*9deg)) rotateX(calc(var(--py,0)*-7deg));transition:transform .3s var(--ease)}
+.lv-bez{position:absolute;inset:0;border-radius:calc(var(--pw)*.15);border:calc(var(--pw)*.034) solid rgba(12,31,30,.93);overflow:hidden;background:#0c1f1e;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.5),0 calc(var(--pw)*.22) calc(var(--pw)*.3) calc(var(--pw)*-.14) rgba(12,31,30,.62)}
+.lv-bez::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.26) 49%,transparent 62%);
+  transform:translateX(-130%);animation:hh-sweep 8s ease-in-out infinite;animation-delay:var(--sw,2s)}
+@keyframes hh-sweep{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.lv-isl{position:absolute;z-index:3;top:2.4%;left:50%;width:27%;height:2.5%;transform:translateX(-50%);background:#040b0a;border-radius:99px}
+.lv-scr{position:absolute;inset:0;overflow:hidden;background:#0c1f1e}
+.lv-trk{height:400%;display:flex;flex-direction:column;animation:hh-pg var(--dur,17s) cubic-bezier(.65,0,.35,1) infinite;animation-delay:var(--sd,0s)}
+.lv-trk img{flex:1;width:100%;min-height:0;object-fit:cover;object-position:top center;display:block}
+@keyframes hh-pg{0%,16%{transform:translateY(0)}27%,44%{transform:translateY(-25%)}55%,72%{transform:translateY(-50%)}83%,100%{transform:translateY(-75%)}}
+.hh-fchip{position:absolute;z-index:6;animation:hh-bob 6s ease-in-out infinite alternate}
+.hh-fchip .hh-chip{font-size:13px}
+.hh:not(.live) *{animation-play-state:paused!important}
+
+/* ---- swipe deck (phones) ---- */
+.hh-deckwrap{display:none}
+.hh-deck{--dw:min(58vw,250px);position:relative;display:flex;gap:4vw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;perspective:1100px;padding:18px 0 28px;-webkit-overflow-scrolling:touch}
+.hh-deck::-webkit-scrollbar{display:none}
+.hh-deck .sp2{flex:none;width:calc(50% - var(--dw)/2 - 2vw)}
+.dk{flex:none;width:var(--dw);--pw:var(--dw);aspect-ratio:390/844;scroll-snap-align:center;position:relative;transform-style:preserve-3d;transition:transform .15s linear,opacity .15s linear;display:block}
+.dk .lv-bez{position:absolute}
+.dk:not(.on) .lv-trk,.dk:not(.on) .lv-bez::after{animation-play-state:paused}
+.dk.on .lv-bez{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.7),0 0 0 6px rgba(255,255,255,.22),0 calc(var(--pw)*.22) calc(var(--pw)*.3) calc(var(--pw)*-.14) rgba(12,31,30,.62)}
+.hh-cap{margin:0 auto;width:min(94%,520px);display:flex;align-items:center;gap:14px;padding:12px 12px 12px 22px;border-radius:999px}
+.hh-cap div{flex:1;min-width:0}
+.hh-cap b{display:block;font-size:16px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hh-cap span{display:block;font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hh-cap .btn{min-height:44px;padding:0 18px;font-size:14px;flex:none}
+.hh-dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.hh-dots i{width:7px;height:7px;border-radius:99px;background:rgba(12,31,30,.25);transition:width .4s var(--ease),background .3s}
+.hh-dots i.on{width:22px;background:var(--teal)}
+.hh-arr{position:absolute;z-index:8;top:44%;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;display:none;place-items:center;color:var(--ink)}
+.hh-arr svg{width:20px;height:20px}
+.hh-arr.p{left:3vw}.hh-arr.n{right:3vw}
+.hh-deckbox{position:relative}
+
+/* ---- phone / tablet: the deck replaces the fan ---- */
+@media (max-width:860px){
+  .hero.hh{padding-top:clamp(92px,24vw,120px);padding-bottom:36px}
+  .hero.hh .wrap{grid-template-columns:minmax(0,1fr);gap:14px}
+  .hh-copy{display:contents}
+  .hh-fanwrap{display:none}
+  .hh-deckwrap{display:block;order:3;min-width:0;margin:0 calc(var(--gutter)*-1)}
+  .hh .eyebrow{order:1}.hh h1{order:2;font-size:clamp(34px,9.6vw,60px);margin-top:12px}
+  .hh .lede{display:none}.hh .lede-s{display:block;order:4;margin-top:6px;font-size:16px;color:var(--muted);text-align:center}
+  .hh .cta-row{order:5;margin-top:6px}.hh .cta-row .btn{flex:1 1 100%;min-height:52px}
+  .hh .hero-facts{order:6;margin-top:6px;justify-content:center}
+  .hh-deck{--dw:min(36vw,240px);gap:2.4vw}
+  .hh-arr{display:grid}
+}
+@media (max-width:560px){.hh-deck{--dw:min(52vw,230px);gap:4vw}.hh-arr{display:none}.hh-cap .btn{padding:0 14px}}
+
+@media (prefers-reduced-motion:reduce){
+  .js .hh h1 .ln>span,.js .hh .eyebrow,.js .hh .lede,.js .hh .lede-s,.js .hh .cta-row,.js .hh .hero-facts{opacity:1;transform:none;animation:none}
+  .lv-fl,.lv-trk,.lv-bez::after,.hh-fchip,.hh h1 .ln.sr>span{animation:none!important}
+}
+@media (prefers-reduced-transparency:reduce){.hh-chip,.hh-cap,.hh-arr{background:rgba(250,249,245,.96);backdrop-filter:none;-webkit-backdrop-filter:none}}
