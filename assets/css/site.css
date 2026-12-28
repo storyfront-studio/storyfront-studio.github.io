@@ -153,6 +153,8 @@ p{margin:0}
 .pkg li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;border-radius:50%;background:var(--brass)}
 .pkg .eg{margin-top:auto;padding-top:20px;font-size:14px}
 .pkg .eg a{font-weight:700;color:var(--teal);text-decoration:none}
+.pkg .quote-row{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.pkg .quote-row .btn{width:100%;justify-content:center;margin:0}
 .pkg.feature .eg a{color:var(--brass)}
 .pkg-notes{display:grid;gap:8px;margin-top:26px;color:var(--muted);font-size:15.5px}
 @media (max-width:1020px){.pkgs{grid-template-columns:1fr 1fr}}
