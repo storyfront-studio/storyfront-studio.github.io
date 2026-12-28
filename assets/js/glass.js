@@ -3,7 +3,7 @@
    - on phones, an iOS-style floating tab bar with a sliding selection pill, which shrinks while scrolling down */
 (() => {
   const root = document.documentElement;
-  const GLASS = '.case,.mini a,.steps li,.pkg,.faq details,.decisions li,.metrics div,.next a,.concept-note,.check,.why div,.hdr .wrap,.btn,.lg-tabs,.hh-chip,.hh-cap,.hh-arr';
+  const GLASS = '.case,.mini a,.steps li,.pkg,.faq details,.decisions li,.metrics div,.next a,.concept-note,.check,.why div,.hdr .wrap,.btn,.lg-tabs,.hh-chip,.hh-cap,.hh-arr,.ia-pk,.ia-steps li,.ia-id,.ia-rep';
 
   // Pointer glow: each glass surface reads --mx/--my for its highlight.
   const light = e => {
